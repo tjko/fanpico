@@ -77,7 +77,7 @@ extern const char fanpico_credits_text[];
 
 /* Command functions */
 
-int cmd_idn(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_idn(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int i;
 	pico_unique_board_id_t board_id;
@@ -94,7 +94,7 @@ int cmd_idn(const char *cmd, const char *args, int query, struct prev_cmd_t *pre
 	return 0;
 }
 
-int cmd_exit(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_exit(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -106,7 +106,7 @@ int cmd_exit(const char *cmd, const char *args, int query, struct prev_cmd_t *pr
 	return 0;
 }
 
-int cmd_who(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_who(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -118,7 +118,7 @@ int cmd_who(const char *cmd, const char *args, int query, struct prev_cmd_t *pre
 	return 0;
 }
 
-int cmd_usb_boot(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_usb_boot(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	char buf[64];
 	const char *msg[] = {
@@ -186,7 +186,7 @@ int cmd_version(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 0;
 }
 
-int cmd_fans(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fans(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -195,7 +195,7 @@ int cmd_fans(const char *cmd, const char *args, int query, struct prev_cmd_t *pr
 	return 0;
 }
 
-int cmd_led(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_led(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int mode;
 
@@ -210,7 +210,7 @@ int cmd_led(const char *cmd, const char *args, int query, struct prev_cmd_t *pre
 	return 0;
 }
 
-int cmd_mbfans(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfans(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -219,7 +219,7 @@ int cmd_mbfans(const char *cmd, const char *args, int query, struct prev_cmd_t *
 	return 0;
 }
 
-int cmd_sensors(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensors(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -228,7 +228,7 @@ int cmd_sensors(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 0;
 }
 
-int cmd_vsensors(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensors(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -237,7 +237,7 @@ int cmd_vsensors(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return 0;
 }
 
-int cmd_vsensors_sources(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensors_sources(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -268,13 +268,13 @@ int cmd_vsensors_sources(const char *cmd, const char *args, int query, struct pr
 	return 0;
 }
 
-int cmd_null(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_null(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	log_msg(LOG_INFO, "null command: %s %s (query=%d)", cmd, args, query);
 	return 0;
 }
 
-int cmd_debug(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_debug(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int level;
 
@@ -286,7 +286,7 @@ int cmd_debug(const char *cmd, const char *args, int query, struct prev_cmd_t *p
 	return 0;
 }
 
-int cmd_log_level(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_log_level(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int level = get_log_level();
 	int new_level;
@@ -312,7 +312,7 @@ int cmd_log_level(const char *cmd, const char *args, int query, struct prev_cmd_
 	return 0;
 }
 
-int cmd_syslog_level(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_syslog_level(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int level = get_syslog_level();
 	int new_level;
@@ -337,38 +337,38 @@ int cmd_syslog_level(const char *cmd, const char *args, int query, struct prev_c
 	return 0;
 }
 
-int cmd_echo(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_echo(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->local_echo, "Command Echo");
 }
 
-int cmd_display_type(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_display_type(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->display_type, sizeof(conf->display_type), "Display Type", NULL);
 }
 
-int cmd_display_theme(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_display_theme(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->display_theme, sizeof(conf->display_theme), "Display Theme", NULL);
 }
 
-int cmd_display_logo(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_display_logo(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->display_logo, sizeof(conf->display_logo), "Display Logo", NULL);
 }
 
-int cmd_display_layout_r(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_display_layout_r(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->display_layout_r, sizeof(conf->display_layout_r),
 			"Display Layout (Right)", NULL);
 }
 
-int cmd_reset(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_reset(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	const char *msg[] = {
 		"    Rebooting...",
@@ -390,7 +390,7 @@ int cmd_reset(const char *cmd, const char *args, int query, struct prev_cmd_t *p
 	return 0;
 }
 
-int cmd_save_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_save_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -398,7 +398,7 @@ int cmd_save_config(const char *cmd, const char *args, int query, struct prev_cm
 	return 0;
 }
 
-int cmd_print_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_print_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -406,7 +406,7 @@ int cmd_print_config(const char *cmd, const char *args, int query, struct prev_c
 	return 0;
 }
 
-int cmd_upload_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_upload_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -421,7 +421,7 @@ int cmd_upload_config(const char *cmd, const char *args, int query, struct prev_
 	return 0;
 }
 
-int cmd_delete_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_delete_config(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -429,21 +429,21 @@ int cmd_delete_config(const char *cmd, const char *args, int query, struct prev_
 	return 0;
 }
 
-int cmd_one(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_one(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		printf("1\n");
 	return 0;
 }
 
-int cmd_zero(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_zero(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		printf("0\n");
 	return 0;
 }
 
-int cmd_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int i;
 	double rpm, pwm;
@@ -488,7 +488,7 @@ int cmd_read(const char *cmd, const char *args, int query, struct prev_cmd_t *pr
 	return 0;
 }
 
-int cmd_vsensors_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensors_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int i;
 
@@ -506,7 +506,7 @@ int cmd_vsensors_read(const char *cmd, const char *args, int query, struct prev_
 	return 0;
 }
 
-int cmd_fan_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_string_setting(cmd, args, query, prev_cmd,	0, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]),
@@ -514,28 +514,28 @@ int cmd_fan_name(const char *cmd, const char *args, int query, struct prev_cmd_t
 				"fan%d: Name", NULL);
 }
 
-int cmd_fan_min_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_min_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_uint8_setting(cmd, args, query, prev_cmd, 0, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]), offsetof(struct fan_output, min_pwm),
 				"fan%d: Min PWM", 0, 100);
 }
 
-int cmd_fan_max_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_max_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_uint8_setting(cmd, args, query, prev_cmd, 0, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]), offsetof(struct fan_output, max_pwm),
 				"fan%d: Max PWM", 0, 100);
 }
 
-int cmd_fan_pwm_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_pwm_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]), offsetof(struct fan_output, pwm_coefficient),
 				"fan%d: PWM Coefficient", 0.0, 1000.0);
 }
 
-int cmd_fan_pwm_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_pwm_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan, i, count;
 	int val;
@@ -581,7 +581,7 @@ int cmd_fan_pwm_map(const char *cmd, const char *args, int query, struct prev_cm
 	return ret;
 }
 
-int cmd_fan_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	int ret = 0;
@@ -625,14 +625,14 @@ int cmd_fan_filter(const char *cmd, const char *args, int query, struct prev_cmd
 	return ret;
 }
 
-int cmd_fan_rpm_factor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_rpm_factor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_uint8_setting(cmd, args, query, prev_cmd, 0, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]), offsetof(struct fan_output, rpm_factor),
 				"fan%d: RPM factor", 1, 8);
 }
 
-int cmd_fan_rpm_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_rpm_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int ret = 0;
 	int fan, val;
@@ -679,7 +679,7 @@ int cmd_fan_rpm_mode(const char *cmd, const char *args, int query, struct prev_c
 	return ret;
 }
 
-int cmd_fan_source(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_source(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	int type, val, d_o, d_n;
@@ -729,21 +729,21 @@ int cmd_fan_source(const char *cmd, const char *args, int query, struct prev_cmd
 }
 
 
-int cmd_fan_tacho_hys(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_tacho_hys(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 1, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]), offsetof(struct fan_output, tacho_hyst),
 				"fan%d: Tachometer Hysteresis", 0.0, 10000.0);
 }
 
-int cmd_fan_pwm_hys(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_pwm_hys(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 1, conf->fans, FAN_COUNT,
 				sizeof(conf->fans[0]), offsetof(struct fan_output, pwm_hyst),
 				"fan%d: PWM Hysteresis", 0.0, 10000.0);
 }
 
-int cmd_fan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	double rpm;
@@ -763,7 +763,7 @@ int cmd_fan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 1;
 }
 
-int cmd_fan_tacho(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_tacho(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	float f;
@@ -782,7 +782,7 @@ int cmd_fan_tacho(const char *cmd, const char *args, int query, struct prev_cmd_
 	return 1;
 }
 
-int cmd_fan_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	float d;
@@ -801,7 +801,7 @@ int cmd_fan_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 1;
 }
 
-int cmd_fan_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_fan_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	double rpm;
@@ -829,7 +829,7 @@ int cmd_fan_read(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return 1;
 }
 
-int cmd_mbfan_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_string_setting(cmd, args, query, prev_cmd, 0, conf->mbfans, MBFAN_COUNT,
 				sizeof(conf->mbfans[0]),
@@ -837,35 +837,35 @@ int cmd_mbfan_name(const char *cmd, const char *args, int query, struct prev_cmd
 				"mbfan%d: Name", NULL);
 }
 
-int cmd_mbfan_min_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_min_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_uint16_setting(cmd, args, query, prev_cmd, 0, conf->mbfans, MBFAN_COUNT,
 				sizeof(conf->mbfans[0]), offsetof(struct mb_input, min_rpm),
 				"mbfan%d: Min RPM", 0, 50000);
 }
 
-int cmd_mbfan_max_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_max_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_uint16_setting(cmd, args, query, prev_cmd, 0, conf->mbfans, MBFAN_COUNT,
 				sizeof(conf->mbfans[0]), offsetof(struct mb_input, max_rpm),
 				"mbfan%d: Max RPM", 0, 50000);
 }
 
-int cmd_mbfan_rpm_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_rpm_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->mbfans, MBFAN_COUNT,
 				sizeof(conf->mbfans[0]), offsetof(struct mb_input, rpm_coefficient),
 				"mbfan%d: RPM Coefficient", 0.0, 1000.0);
 }
 
-int cmd_mbfan_rpm_factor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_rpm_factor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_uint8_setting(cmd, args, query, prev_cmd, 0, conf->mbfans, MBFAN_COUNT,
 				sizeof(conf->mbfans[0]), offsetof(struct mb_input, rpm_factor),
 				"mbfan%d: RPM factor", 1, 8);
 }
 
-int cmd_mbfan_rpm_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_rpm_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan, i, count;
 	int val;
@@ -911,7 +911,7 @@ int cmd_mbfan_rpm_map(const char *cmd, const char *args, int query, struct prev_
 	return ret;
 }
 
-int cmd_mbfan_rpm_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_rpm_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int ret = 0;
 	int fan, val;
@@ -961,7 +961,7 @@ int cmd_mbfan_rpm_mode(const char *cmd, const char *args, int query, struct prev
 	return ret;
 }
 
-int cmd_mbfan_source(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_source(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	int type, val, d_o, d_n, ocount;
@@ -1060,7 +1060,7 @@ int cmd_mbfan_source(const char *cmd, const char *args, int query, struct prev_c
 	return ret;
 }
 
-int cmd_mbfan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	double rpm;
@@ -1078,7 +1078,7 @@ int cmd_mbfan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_
 	return 1;
 }
 
-int cmd_mbfan_tacho(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_tacho(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	float f;
@@ -1095,7 +1095,7 @@ int cmd_mbfan_tacho(const char *cmd, const char *args, int query, struct prev_cm
 	return 1;
 }
 
-int cmd_mbfan_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_pwm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	float d;
@@ -1112,7 +1112,7 @@ int cmd_mbfan_pwm(const char *cmd, const char *args, int query, struct prev_cmd_
 	return 1;
 }
 
-int cmd_mbfan_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_read(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int fan;
 	double rpm;
@@ -1140,7 +1140,7 @@ int cmd_mbfan_read(const char *cmd, const char *args, int query, struct prev_cmd
 	return 1;
 }
 
-int cmd_mbfan_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mbfan_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int mbfan;
 	int ret = 0;
@@ -1184,7 +1184,7 @@ int cmd_mbfan_filter(const char *cmd, const char *args, int query, struct prev_c
 	return ret;
 }
 
-int cmd_sensor_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_string_setting(cmd, args, query, prev_cmd, 0, conf->sensors, SENSOR_COUNT,
 				sizeof(conf->sensors[0]),
@@ -1192,28 +1192,28 @@ int cmd_sensor_name(const char *cmd, const char *args, int query, struct prev_cm
 				"sensor%d: Name", NULL);
 }
 
-int cmd_sensor_temp_offset(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_temp_offset(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->sensors, SENSOR_COUNT,
 				sizeof(conf->sensors[0]), offsetof(struct sensor_input, temp_offset),
 				"sensor%d: Temperature Offset", -10000.0, 10000.0);
 }
 
-int cmd_sensor_temp_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_temp_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->sensors, SENSOR_COUNT,
 				sizeof(conf->sensors[0]), offsetof(struct sensor_input, temp_coefficient),
 				"sensor%d: Temperature Coefficient", 0.0, 1000.0);
 }
 
-int cmd_sensor_temp_nominal(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_temp_nominal(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->sensors, SENSOR_COUNT,
 				sizeof(conf->sensors[0]), offsetof(struct sensor_input, temp_nominal),
 				"sensor%d: Temperature Nominal", -50.0, 100.0);
 }
 
-int cmd_sensor_ther_nominal(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_ther_nominal(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->sensors, SENSOR_COUNT,
 				sizeof(conf->sensors[0]), offsetof(struct sensor_input, thermistor_nominal),
@@ -1226,14 +1226,14 @@ int  cmd_adc_vref(const char *cmd, const char *args, int query, struct prev_cmd_
 			&conf->adc_vref, 0.0, 100.0, "ADC Reference Voltage");
 }
 
-int cmd_sensor_beta_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_beta_coef(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_float_setting(cmd, args, query, prev_cmd, 0, conf->sensors, SENSOR_COUNT,
 				sizeof(conf->sensors[0]), offsetof(struct sensor_input, beta_coefficient),
 				"sensor%d: Beta Coefficient", 0.0, 100000.0);
 }
 
-int cmd_sensor_temp_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_temp_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor, i, count;
 	float val;
@@ -1279,7 +1279,7 @@ int cmd_sensor_temp_map(const char *cmd, const char *args, int query, struct pre
 	return ret;
 }
 
-int cmd_sensor_temp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_temp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	float d;
@@ -1303,7 +1303,7 @@ int cmd_sensor_temp(const char *cmd, const char *args, int query, struct prev_cm
 	return 1;
 }
 
-int cmd_sensor_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_sensor_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	int ret = 0;
@@ -1347,14 +1347,14 @@ int cmd_sensor_filter(const char *cmd, const char *args, int query, struct prev_
 	return ret;
 }
 
-int cmd_vsensor_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return array_string_setting(cmd, args, query, prev_cmd, 0, conf->vsensors, VSENSOR_COUNT,
 				sizeof(conf->vsensors[0]), offsetof(struct vsensor_input, name),
 				sizeof(conf->vsensors[0].name),	"vensor%d: Name", NULL);
 }
 
-int cmd_vsensor_source(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_source(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	struct vsensor_input *v;
 	int sensor, val, i;
@@ -1474,7 +1474,7 @@ int cmd_vsensor_source(const char *cmd, const char *args, int query, struct prev
 	return ret;
 }
 
-int cmd_vsensor_temp_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_temp_map(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor, i, count;
 	float val;
@@ -1520,7 +1520,7 @@ int cmd_vsensor_temp_map(const char *cmd, const char *args, int query, struct pr
 	return ret;
 }
 
-int cmd_vsensor_temp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_temp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	float d;
@@ -1544,7 +1544,7 @@ int cmd_vsensor_temp(const char *cmd, const char *args, int query, struct prev_c
 	return 1;
 }
 
-int cmd_vsensor_humidity(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_humidity(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	float d;
@@ -1563,7 +1563,7 @@ int cmd_vsensor_humidity(const char *cmd, const char *args, int query, struct pr
 	return 1;
 }
 
-int cmd_vsensor_pressure(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_pressure(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	float d;
@@ -1582,7 +1582,7 @@ int cmd_vsensor_pressure(const char *cmd, const char *args, int query, struct pr
 	return 1;
 }
 
-int cmd_vsensor_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_filter(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	int ret = 0;
@@ -1626,7 +1626,7 @@ int cmd_vsensor_filter(const char *cmd, const char *args, int query, struct prev
 	return ret;
 }
 
-int cmd_vsensor_write(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_vsensor_write(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int sensor;
 	float val;
@@ -1656,7 +1656,7 @@ int cmd_vsensor_write(const char *cmd, const char *args, int query, struct prev_
 	return 1;
 }
 
-int cmd_wifi(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 #ifdef WIFI_SUPPORT
@@ -1672,49 +1672,49 @@ int cmd_wifi(const char *cmd, const char *args, int query, struct prev_cmd_t *pr
 }
 
 #ifdef WIFI_SUPPORT
-int cmd_wifi_ip(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_ip(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_change(cmd, args, query, prev_cmd, "IP", &conf->ip);
 }
 
-int cmd_wifi_netmask(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_netmask(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_change(cmd, args, query, prev_cmd, "Netmask", &conf->netmask);
 }
 
-int cmd_wifi_gateway(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_gateway(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_change(cmd, args, query, prev_cmd, "Default Gateway", &conf->gateway);
 }
 
-int cmd_wifi_dns(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_dns(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_list_change(cmd, args, query, prev_cmd, "DNS Servers", conf->dns_servers,
 			DNS_MAX_SERVERS);
 }
 
-int cmd_wifi_syslog_client(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_syslog_client(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,	&conf->syslog_active, "Syslog Client");
 }
 
-int cmd_wifi_syslog(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_syslog(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_change(cmd, args, query, prev_cmd, "Syslog Server", &conf->syslog_server);
 }
 
-int cmd_wifi_ntp_client(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_ntp_client(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,	&conf->ntp_active, "NTP Client");
 }
 
-int cmd_wifi_ntp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_ntp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_list_change(cmd, args, query, prev_cmd, "NTP Servers", conf->ntp_servers,
 			SNTP_MAX_SERVERS);
 }
 
-int cmd_wifi_mac(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_mac(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 		printf("%s\n", mac_address_str(net_state->mac));
@@ -1723,13 +1723,13 @@ int cmd_wifi_mac(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return 1;
 }
 
-int cmd_wifi_ssid(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_ssid(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->wifi_ssid, sizeof(conf->wifi_ssid), "WiFi SSID", NULL);
 }
 
-int cmd_wifi_status(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_status(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 		wifi_status();
@@ -1738,7 +1738,7 @@ int cmd_wifi_status(const char *cmd, const char *args, int query, struct prev_cm
 	return 1;
 }
 
-int cmd_wifi_stats(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_stats(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 		stats_display();
@@ -1747,7 +1747,7 @@ int cmd_wifi_stats(const char *cmd, const char *args, int query, struct prev_cmd
 	return 1;
 }
 
-int cmd_wifi_info(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_info(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 		wifi_info_display();
@@ -1756,7 +1756,7 @@ int cmd_wifi_info(const char *cmd, const char *args, int query, struct prev_cmd_
 	return 1;
 }
 
-int cmd_wifi_rejoin(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_rejoin(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query) {
 		wifi_rejoin();
@@ -1765,27 +1765,27 @@ int cmd_wifi_rejoin(const char *cmd, const char *args, int query, struct prev_cm
 	return 1;
 }
 
-int cmd_wifi_country(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_country(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->wifi_country, sizeof(conf->wifi_country),
 			"WiFi Country", valid_wifi_country);
 }
 
-int cmd_wifi_password(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_password(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return secret_setting(cmd, args, query, prev_cmd,
 			      conf->wifi_passwd, sizeof(conf->wifi_passwd), "WiFi Password", NULL);
 }
 
-int cmd_wifi_hostname(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_hostname(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->hostname, sizeof(conf->hostname),
 			"WiFi Hostname", valid_hostname);
 }
 
-int cmd_wifi_auth_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_auth_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	uint32_t type;
 
@@ -1804,206 +1804,206 @@ int cmd_wifi_auth_mode(const char *cmd, const char *args, int query, struct prev
 	return 0;
 }
 
-int cmd_wifi_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_wifi_mode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint8_setting(cmd, args, query, prev_cmd,
 			&conf->wifi_mode, 0, 1, "WiFi Mode");
 }
 
-int cmd_mqtt_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_server, sizeof(conf->mqtt_server), "MQTT Server", NULL);
 }
 
-int cmd_mqtt_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint16_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_port, 0, 65535, "MQTT Port");
 }
 
-int cmd_mqtt_user(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_user(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_user, sizeof(conf->mqtt_user), "MQTT User", NULL);
 }
 
-int cmd_mqtt_pass(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_pass(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return secret_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_pass, sizeof(conf->mqtt_pass), "MQTT Password", NULL);
 }
 
-int cmd_mqtt_status_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_status_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint32_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_status_interval, 0, (86400 * 30), "MQTT Publish Status Interval");
 }
 
-int cmd_mqtt_temp_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_temp_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint32_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_temp_interval, 0, (86400 * 30), "MQTT Publish Temp Interval");
 }
 
-int cmd_mqtt_vsensor_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_vsensor_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint32_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_vsensor_interval, 0, (86400 * 30), "MQTT Publish VSENSOR Interval");
 }
 
-int cmd_mqtt_rpm_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_rpm_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint32_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_rpm_interval, 0, (86400 * 30), "MQTT Publish RPM Interval");
 }
 
-int cmd_mqtt_duty_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_duty_interval(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint32_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_duty_interval, 0, (86400 * 30), "MQTT Publish PWM Interval");
 }
 
-int cmd_mqtt_allow_scpi(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_allow_scpi(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_allow_scpi, "MQTT Allow SCPI Commands");
 }
 
-int cmd_mqtt_status_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_status_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_status_topic, sizeof(conf->mqtt_status_topic),
 			"MQTT Status Topic", NULL);
 }
 
-int cmd_mqtt_cmd_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_cmd_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_cmd_topic, sizeof(conf->mqtt_cmd_topic),
 			"MQTT Command Topic", NULL);
 }
 
-int cmd_mqtt_resp_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_resp_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_resp_topic,
 			sizeof(conf->mqtt_resp_topic), "MQTT Response Topic", NULL);
 }
 
-int cmd_mqtt_temp_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_temp_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_temp_topic,
 			sizeof(conf->mqtt_temp_topic), "MQTT Temperature Topic", NULL);
 }
 
-int cmd_mqtt_vtemp_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_vtemp_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_vtemp_topic,
 			sizeof(conf->mqtt_vtemp_topic), "MQTT VTemperature Topic", NULL);
 }
 
-int cmd_mqtt_vhumidity_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_vhumidity_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_vhumidity_topic,
 			sizeof(conf->mqtt_vhumidity_topic), "MQTT VHumidity Topic", NULL);
 }
 
-int cmd_mqtt_vpressure_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_vpressure_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_vpressure_topic,
 			sizeof(conf->mqtt_vpressure_topic), "MQTT VPressure Topic", NULL);
 }
 
-int cmd_mqtt_fan_rpm_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_fan_rpm_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_fan_rpm_topic,
 			sizeof(conf->mqtt_fan_rpm_topic), "MQTT Fan RPM Topic", NULL);
 }
 
-int cmd_mqtt_fan_duty_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_fan_duty_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_fan_duty_topic,
 			sizeof(conf->mqtt_fan_duty_topic), "MQTT Fan PWM Topic", NULL);
 }
 
-int cmd_mqtt_mbfan_rpm_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mbfan_rpm_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_mbfan_rpm_topic,
 			sizeof(conf->mqtt_mbfan_rpm_topic), "MQTT MBFan RPM Topic", NULL);
 }
 
-int cmd_mqtt_mbfan_duty_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mbfan_duty_topic(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_mbfan_duty_topic,
 			sizeof(conf->mqtt_mbfan_duty_topic), "MQTT MBFan PWM Topic", NULL);
 }
 
-int cmd_mqtt_ha_discovery(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_ha_discovery(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->mqtt_ha_discovery_prefix,
 			sizeof(conf->mqtt_ha_discovery_prefix), "MQTT Home Assistant Discovery Prefix", NULL);
 }
 
-int cmd_mqtt_mask_temp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_temp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_temp_mask, SENSOR_MAX_COUNT,
 				1, "MQTT Temperature Mask");
 }
 
-int cmd_mqtt_mask_vtemp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_vtemp(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_vtemp_mask, VSENSOR_MAX_COUNT,
 				1, "MQTT VSENSOR Temperature Mask");
 }
 
-int cmd_mqtt_mask_vhumidity(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_vhumidity(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_vhumidity_mask, VSENSOR_MAX_COUNT,
 				1, "MQTT VSENSOR Humidity Mask");
 }
 
-int cmd_mqtt_mask_vpressure(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_vpressure(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_vpressure_mask, VSENSOR_MAX_COUNT,
 				1, "MQTT VSENSOR Pressure Mask");
 }
 
-int cmd_mqtt_mask_fan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_fan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_fan_rpm_mask, FAN_MAX_COUNT,
 				1, "MQTT Fan RPM Mask");
 }
 
-int cmd_mqtt_mask_fan_duty(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_fan_duty(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_fan_duty_mask, FAN_MAX_COUNT,
 				1, "MQTT Fan PWM Mask");
 }
 
-int cmd_mqtt_mask_mbfan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_mbfan_rpm(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_mbfan_rpm_mask, MBFAN_MAX_COUNT,
 				1, "MQTT MBFan RPM Mask");
 }
 
-int cmd_mqtt_mask_mbfan_duty(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_mask_mbfan_duty(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->mqtt_mbfan_duty_mask, MBFAN_MAX_COUNT,
@@ -2011,13 +2011,13 @@ int cmd_mqtt_mask_mbfan_duty(const char *cmd, const char *args, int query, struc
 }
 
 #if TLS_SUPPORT
-int cmd_mqtt_tls(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_mqtt_tls(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->mqtt_tls, "MQTT TLS Mode");
 }
 
-int cmd_tls_pkey(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_tls_pkey(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	char *buf;
 	uint32_t buf_len = 4096;
@@ -2093,7 +2093,7 @@ int cmd_tls_pkey(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return res;
 }
 
-int cmd_tls_cert(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_tls_cert(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	char *buf;
 	uint32_t buf_len = 8192;
@@ -2161,31 +2161,31 @@ int cmd_tls_cert(const char *cmd, const char *args, int query, struct prev_cmd_t
 }
 #endif /* TLS_SUPPORT */
 
-int cmd_ssh_auth(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_auth(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->ssh_auth, "SSH Server Authentication");
 }
 
-int cmd_ssh_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,	&conf->ssh_active, "SSH Server");
 }
 
-int cmd_ssh_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint16_setting(cmd, args, query, prev_cmd,
 			&conf->ssh_port, 0, 65535, "SSH Port");
 }
 
-int cmd_ssh_user(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_user(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->ssh_user, sizeof(conf->ssh_user),
 			"SSH Username", NULL);
 }
 
-int cmd_ssh_pass(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pass(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 		printf("%s\n", cfg->ssh_pwhash);
@@ -2202,7 +2202,7 @@ int cmd_ssh_pass(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return 0;
 }
 
-int cmd_ssh_pkey(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pkey(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2211,7 +2211,7 @@ int cmd_ssh_pkey(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return 0;
 }
 
-int cmd_ssh_pkey_create(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pkey_create(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -2219,7 +2219,7 @@ int cmd_ssh_pkey_create(const char *cmd, const char *args, int query, struct pre
 	return ssh_create_pkey(args);
 }
 
-int cmd_ssh_pkey_del(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pkey_del(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -2227,7 +2227,7 @@ int cmd_ssh_pkey_del(const char *cmd, const char *args, int query, struct prev_c
 	return ssh_delete_pkey(args);
 }
 
-int cmd_ssh_pubkey(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pubkey(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int count = 0;
 	char tmp[255];
@@ -2250,7 +2250,7 @@ int cmd_ssh_pubkey(const char *cmd, const char *args, int query, struct prev_cmd
 	return 0;
 }
 
-int cmd_ssh_pubkey_add(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pubkey_add(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	struct ssh_public_key pubkey;
 	char *s, *username, *pkey, *saveptr;
@@ -2301,7 +2301,7 @@ int cmd_ssh_pubkey_add(const char *cmd, const char *args, int query, struct prev
 	return res;
 }
 
-int cmd_ssh_pubkey_del(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_pubkey_del(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int idx;
 
@@ -2325,44 +2325,44 @@ int cmd_ssh_pubkey_del(const char *cmd, const char *args, int query, struct prev
 	return 0;
 }
 
-int cmd_ssh_acls(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_ssh_acls(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return acl_list_change(cmd, args, query, prev_cmd, "SSH Server ACLs", conf->ssh_acls,
 		SSH_MAX_ACL_ENTRIES);
 }
 
-int cmd_telnet_auth(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_auth(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->telnet_auth, "Telnet Server Authentication");
 }
 
-int cmd_telnet_rawmode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_rawmode(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->telnet_raw_mode, "Telnet Server Raw Mode");
 }
 
-int cmd_telnet_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->telnet_active, "Telnet Server");
 }
 
-int cmd_telnet_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint16_setting(cmd, args, query, prev_cmd,
 			&conf->telnet_port, 0, 65535, "Telnet Port");
 }
 
-int cmd_telnet_user(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_user(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->telnet_user, sizeof(conf->telnet_user),
 			"Telnet Username", NULL);
 }
 
-int cmd_telnet_pass(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_pass(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query) {
 		printf("%s\n", cfg->telnet_pwhash);
@@ -2379,104 +2379,104 @@ int cmd_telnet_pass(const char *cmd, const char *args, int query, struct prev_cm
 	return 0;
 }
 
-int cmd_telnet_acls(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_telnet_acls(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return acl_list_change(cmd, args, query, prev_cmd, "Telnet Server ACLs",
 			conf->telnet_acls, TELNET_MAX_ACL_ENTRIES);
 }
 
-int cmd_snmp_agent(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_agent(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->snmp_active, "SNMP Agent");
 }
 
-int cmd_snmp_community(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_community(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->snmp_community, sizeof(conf->snmp_community),
 			"SNMP Community", NULL);
 }
 
-int cmd_snmp_community_write(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_community_write(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->snmp_community_write, sizeof(conf->snmp_community_write),
 			"SNMP Community (Write)", NULL);
 }
 
-int cmd_snmp_contact(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_contact(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->snmp_contact, sizeof(conf->snmp_contact),
 			"SNMP sysContact", NULL);
 }
 
-int cmd_snmp_location(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_location(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->snmp_location, sizeof(conf->snmp_location),
 			"SNMP sysLocation", NULL);
 }
 
-int cmd_snmp_auth_traps(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_auth_traps(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->snmp_auth_traps, "SNMP Authentication Traps");
 }
 
-int cmd_snmp_community_trap(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_community_trap(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->snmp_community_trap, sizeof(conf->snmp_community_trap),
 			"SNMP Traps Community", NULL);
 }
 
-int cmd_snmp_trap_dst(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_snmp_trap_dst(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return ip_change(cmd, args, query, prev_cmd, "SNMP Trap Destination", &conf->snmp_trap_dst);
 }
 
-int cmd_http_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_server(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->http_active, "HTTP Server");
 }
 
-int cmd_http_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_port(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint16_setting(cmd, args, query, prev_cmd,
 			&conf->http_port, 0, 65535, "HTTP Server Port");
 }
 
-int cmd_http_tlsport(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_tlsport(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint16_setting(cmd, args, query, prev_cmd,
 			&conf->https_port, 0, 65535, "HTTPS Server Port");
 }
 
-int cmd_http_mask_fan(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_mask_fan(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->http_fan_mask, FAN_MAX_COUNT,
 				1, "HTTP Fan Mask");
 }
 
-int cmd_http_mask_mbfan(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_mask_mbfan(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->http_mbfan_mask, MBFAN_MAX_COUNT,
 				1, "HTTP MBFan Mask");
 }
 
-int cmd_http_mask_sensor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_mask_sensor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->http_sensor_mask, SENSOR_MAX_COUNT,
 				1, "HTTP Sensor Mask");
 }
 
-int cmd_http_mask_vsensor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_http_mask_vsensor(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bitmask16_setting(cmd, args, query, prev_cmd,
 				&conf->http_vsensor_mask, VSENSOR_MAX_COUNT,
@@ -2485,7 +2485,7 @@ int cmd_http_mask_vsensor(const char *cmd, const char *args, int query, struct p
 
 #endif /* WIFI_SUPPOERT */
 
-int cmd_time(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_time(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	struct timespec ts;
 	time_t t;
@@ -2515,13 +2515,13 @@ int cmd_time(const char *cmd, const char *args, int query, struct prev_cmd_t *pr
 	return 2;
 }
 
-int cmd_timezone(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_timezone(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->timezone, sizeof(conf->timezone), "Timezone", NULL);
 }
 
-int cmd_uptime(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_uptime(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	const struct persistent_memory_block *m = persistent_mem;
 	struct timespec ts;
@@ -2549,7 +2549,7 @@ int cmd_uptime(const char *cmd, const char *args, int query, struct prev_cmd_t *
 	return 0;
 }
 
-int cmd_err(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_err(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2565,14 +2565,14 @@ int cmd_err(const char *cmd, const char *args, int query, struct prev_cmd_t *pre
 	return 0;
 }
 
-int cmd_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_name(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return string_setting(cmd, args, query, prev_cmd,
 			conf->name, sizeof(conf->name), "System Name", NULL);
 }
 
 
-int cmd_lfs(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_lfs(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	size_t size, free, used, files, dirs;
 
@@ -2591,7 +2591,7 @@ int cmd_lfs(const char *cmd, const char *args, int query, struct prev_cmd_t *pre
 	return 0;
 }
 
-int cmd_lfs_del(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_lfs_del(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -2605,7 +2605,7 @@ int cmd_lfs_del(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 0;
 }
 
-int cmd_lfs_dir(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_lfs_dir(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2615,7 +2615,7 @@ int cmd_lfs_dir(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 0;
 }
 
-int cmd_lfs_format(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_lfs_format(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -2628,7 +2628,7 @@ int cmd_lfs_format(const char *cmd, const char *args, int query, struct prev_cmd
 	return 0;
 }
 
-int cmd_lfs_ren(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_lfs_ren(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	char *saveptr, *oldname, *newname, *arg;
 	int res = 2;
@@ -2653,7 +2653,7 @@ int cmd_lfs_ren(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return res;
 }
 
-int cmd_lfs_copy(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_lfs_copy(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	char *saveptr, *srcname, *dstname, *arg;
 	int res = 2;
@@ -2680,7 +2680,7 @@ int cmd_lfs_copy(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return res;
 }
 
-int cmd_flash(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_flash(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2689,7 +2689,7 @@ int cmd_flash(const char *cmd, const char *args, int query, struct prev_cmd_t *p
 	return 0;
 }
 
-int cmd_psram(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_psram(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2758,7 +2758,7 @@ int __attribute__((optimize("O0"))) cmd_memory(const char *cmd, const char *args
 	return 0;
 }
 
-int cmd_memtest(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_memtest(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (query)
 		return 1;
@@ -2774,13 +2774,13 @@ int cmd_memtest(const char *cmd, const char *args, int query, struct prev_cmd_t 
 	return 0;
 }
 
-int cmd_onewire(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_onewire(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->onewire_active, "1-Wire Bus status");
 }
 
-int cmd_onewire_sensors(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_onewire_sensors(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	int i;
 
@@ -2800,7 +2800,7 @@ int cmd_onewire_sensors(const char *cmd, const char *args, int query, struct pre
 	return 0;
 }
 
-int cmd_i2c(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_i2c(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2809,7 +2809,7 @@ int cmd_i2c(const char *cmd, const char *args, int query, struct prev_cmd_t *pre
 	return 0;
 }
 
-int cmd_i2c_scan(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_i2c_scan(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	if (!query)
 		return 1;
@@ -2818,19 +2818,19 @@ int cmd_i2c_scan(const char *cmd, const char *args, int query, struct prev_cmd_t
 	return 0;
 }
 
-int cmd_i2c_speed(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_i2c_speed(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return uint32_setting(cmd, args, query, prev_cmd,
 			&conf->i2c_speed, 10000, 3400000, "I2C Bus Speed (Hz)");
 }
 
-int cmd_serial(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_serial(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->serial_active, "Serial Console status");
 }
 
-int cmd_spi(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
+static int cmd_spi(const char *cmd, const char *args, int query, struct prev_cmd_t *prev_cmd)
 {
 	return bool_setting(cmd, args, query, prev_cmd,
 			&conf->spi_active, "SPI (LCD Display) status");
@@ -3129,7 +3129,7 @@ const struct cmd_t vsensor_c_commands[] = {
 };
 
 const struct cmd_t vsensors_c_commands[] = {
-	{ "SOUrce",   3, NULL,               cmd_vsensors_sources },
+	{ "SOUrces",   3, NULL,                cmd_vsensors_sources },
 	{ 0, 0, 0, 0 }
 };
 
@@ -3187,8 +3187,8 @@ const struct cmd_t measure_commands[] = {
 };
 
 const struct cmd_t write_commands[] = {
-	{ "VSENSOR",   7, NULL,              cmd_vsensor_write },
-	{ 0, 0, 0, 0 }
+	{ "VSENSOR",   7, NULL,              cmd_vsensor_write, CMD_INDEX },
+	{ 0, 0, 0, 0, 0 }
 };
 
 const struct cmd_t commands[] = {
