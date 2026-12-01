@@ -554,8 +554,9 @@ struct altcp_tls_config* tls_server_config();
 
 /* pwm.c */
 extern float mbfan_pwm_duty[MBFAN_MAX_COUNT];
-void setup_pwm_inputs();
+void presetup_pwm_outputs();
 void setup_pwm_outputs();
+void setup_pwm_inputs();
 void set_pwm_duty_cycle(uint fan, float duty);
 float get_pwm_duty_cycle(uint fan);
 void get_pwm_duty_cycles(const struct fanpico_config *config);

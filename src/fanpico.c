@@ -171,6 +171,9 @@ static void setup()
 	char buf[32];
 	int i = 0;
 
+	/* Drive fan speed signals high (100%) until configuration is
+	   read and PWM output is initialized. */
+	presetup_pwm_outputs();
 
 	if (fw_settings->sysclock > 0 && fw_settings->sysclock < 1000) {
 		rp2_set_sys_clock(fw_settings->sysclock * 1000);
