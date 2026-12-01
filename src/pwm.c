@@ -188,6 +188,20 @@ void get_pwm_duty_cycles(const struct fanpico_config *config)
 }
 
 
+/* Pre-setup for PWM output pins (set high for 100% signal) as we don't know yet
+   PWM parameters at this point of boot process. */
+void presetup_pwm_outputs()
+{
+	for (int i = 0; i < FAN_COUNT; i++) {
+		uint pin = fan_gpio_pwm_map[i];
+
+		gpio_init(pin);
+		gpio_set_dir(pin, GPIO_OUT);
+		gpio_put(pin, 1);
+	}
+}
+
+
 /* Initialize PWM hardware to generate 25kHz PWM signal on output pins.
  */
 void setup_pwm_outputs()

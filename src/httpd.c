@@ -43,7 +43,7 @@ void *fs_state_init(struct fs_file *file, const char *name)
 {
 	ssi_conn_state_t *state = NULL;
 
-	log_msg(LOG_INFO, "fs_state_init(%p,'%s')", file, name);
+	//log_msg(LOG_INFO, "fs_state_init(%p,'%s')", file, name);
 
 	if (strncmp(name, "/status.", 8))
 		return NULL;
@@ -62,7 +62,7 @@ void fs_state_free(struct fs_file *file, void *conn_state)
 {
 	ssi_conn_state_t *state = (ssi_conn_state_t*)conn_state;
 
-	log_msg(LOG_INFO, "fs_state_free(%p,%p)", file, state);
+	//log_msg(LOG_INFO, "fs_state_free(%p,%p)", file, state);
 
 	if (state == NULL)
 		return;
