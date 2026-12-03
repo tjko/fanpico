@@ -18,3 +18,5 @@ _deps
 .DS_Store
 
 build/
+
+*.zip
