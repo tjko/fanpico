@@ -6,6 +6,13 @@ PCB Size: 135mm x 81.5mm
 
 ## Change Log
 
+v1.4
+- Add pull-up resitors (R60-R67) to fan speed (PWM) outputs (to make fans run at
+  full speed if Pico fails to boot for some reason).
+- Change reset switch (SW1) to SMD part
+- Change jumpers (J10, J11) to PCB ones (defaulting to 10K setting)
+- Change resitor R6 from 4.99k to 4.7k (to reduce BOM count)
+
 v1.3
 - Add QWIIC connector (to simplify connecting I2C sensors).
 - Add 1-Wire connector
